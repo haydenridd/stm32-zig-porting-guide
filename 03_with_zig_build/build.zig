@@ -4,7 +4,7 @@ pub fn build(b: *std.Build) void {
     const target = b.resolveTargetQuery(.{
         .cpu_arch = .thumb,
         .os_tag = .freestanding,
-        .abi = .eabi,
+        .abi = .eabihf,
         .cpu_model = std.Target.Query.CpuModel{ .explicit = &std.Target.arm.cpu.cortex_m7 },
         // Note that "fp_armv8d16sp" is the same instruction set as "fpv5-sp-d16", so LLVM only has the former
         // https://github.com/llvm/llvm-project/issues/95053
@@ -27,6 +27,7 @@ pub fn build(b: *std.Build) void {
         .root_module = blinky_mod,
         .linkage = .static,
     });
+    blinky_exe.entry = .disabled;
 
     // User Options
 
